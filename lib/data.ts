@@ -70,6 +70,13 @@ export const services = [
     includes: ["Social media","Facebook","Snapchat"],
     body: "Social media is our canvas, and we play to win. From Facebook fiestas to Snapchat soirees, we are here to make your brand the life of the digital party. Bid farewell to ordinary and usher in SHV 360 magic that captivates and shines!",
   },
+  {
+    name: "AI Native Services",
+    image: "/images/services/ai.webp",
+    short: "AI-powered content, faster and smarter.",
+    includes: ["AI video","AI imagery","AI voiceovers","AI workflows"],
+    body: "Where storytelling meets machine smarts. We blend our creative instincts with AI tools to dream up visuals, voices and videos at the speed of your ideas. More concepts, quicker turnarounds, same Arrey Waah soul - the future of content, made by humans who know how to wield it.",
+  },
 ] as const;
 
 /** embed: false = owner disabled embedding, so the thumbnail opens YouTube instead. */

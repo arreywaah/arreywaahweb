@@ -12,7 +12,7 @@ const blocks: { keys: string[]; text: string; brief?: string }[] = [
     text: `The founder is **${founder.name}**, ${founder.role}.`,
   },
   {
-    keys: ["service", "offer", "make", "ad", "film", "video", "reel", "campaign", "social", "mobile", "content", "animation", "photo", "audio", "b2b"],
+    keys: ["service", "offer", "make", "ad", "film", "video", "reel", "campaign", "social", "mobile", "content", "animation", "photo", "audio", "b2b", " ai", "artificial"],
     text: `Services:\n${services.map((s) => `- **${s.name}**: ${s.body} Includes: ${s.includes.join(", ")}.`).join("\n")}`,
     brief: `We offer:\n${services.map((s) => `- **${s.name}**: ${s.short}`).join("\n")}\n\nDetails on /services.`,
   },

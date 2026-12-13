@@ -105,6 +105,10 @@ export function LightsOut({ children }: { children: ReactNode }) {
           aria-label="Batti jala do"
           onPointerMove={aim}
         >
+          {/* same image, blurred and faint, glimmering through the dark (same src, so no second download) */}
+          <div className="lo-haze" aria-hidden>
+            <Image src={landingBg} alt="" fill sizes="100vw" draggable={false} />
+          </div>
           <div className="lo-stills" aria-hidden>
             <Image src={landingBg} alt="" fill preload sizes="100vw" draggable={false} />
           </div>

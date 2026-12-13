@@ -203,7 +203,7 @@ export function ContactForm() {
           {dnaRows.map(([k, label]) => (
             <div key={k} data-cur={step.key === k}>
               <dt>{label}</dt>
-              <dd data-empty={!val(k)}>{val(k) || "—"}</dd>
+              <dd data-empty={!val(k)}>{val(k) || "-"}</dd>
             </div>
           ))}
         </dl>

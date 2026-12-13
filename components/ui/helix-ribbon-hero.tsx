@@ -4,7 +4,7 @@ import * as React from "react"
 import { YouTube } from "@/components/YouTube"
 
 /**
- * HelixRibbonHero — a portfolio hero on a flat colour field. The name lands
+ * HelixRibbonHero - a portfolio hero on a flat colour field. The name lands
  * letter by letter beside a small portrait; scrolling pulls the two lines of
  * the name apart while a ribbon of project screenshots, bent around a helix,
  * rises through the screen and spins past. When it has gone, the first six

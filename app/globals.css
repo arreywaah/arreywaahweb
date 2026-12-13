@@ -492,11 +492,12 @@ main:not(:has([data-home])) {
   padding: 3px 10px;
   font-size: 12px;
 }
+/* bookends: first and last cards are wide features, the four between pair up (2 cols) or sit 2+3 (12 cols) */
 @media (min-width: 640px) {
   .svc {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .svc li:first-child {
+  .svc li:is(:first-child, :last-child) {
     grid-column: 1 / -1;
   }
 }
@@ -505,18 +506,20 @@ main:not(:has([data-home])) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
   .svc li { grid-column: span 4; }
-  .svc li:nth-child(1) { grid-column: span 7; }
   .svc li:nth-child(2) { grid-column: span 5; }
-  /* feature card: copy left, art right */
-  .svc li:first-child .svc-row {
+  .svc li:first-child { grid-column: span 7; }
+  .svc li:last-child { grid-column: 1 / -1; }
+  /* feature cards: side by side; first has copy left, last has art left */
+  .svc li:is(:first-child, :last-child) .svc-row {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     grid-template-rows: none;
     align-items: center;
   }
+  .svc li:last-child .svc-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .svc li:first-child .svc-copy { order: 1; }
   .svc li:first-child .svc-art { order: 2; }
-  .svc li:first-child .svc-art img { max-height: 300px; }
-  .svc li:first-child .svc-name { font-size: clamp(22px, 2.4vw, 32px); }
+  .svc li:is(:first-child, :last-child) .svc-art img { max-height: 300px; }
+  .svc li:is(:first-child, :last-child) .svc-name { font-size: clamp(22px, 2.4vw, 32px); }
 }
 
 /* ---------- our work: poster wall ---------- */
@@ -1005,10 +1008,12 @@ main:not(:has([data-home])) {
   --torch: radial-gradient(circle 190px at var(--x) var(--y), #000 0%, rgb(0 0 0 / 0.55) 55%, transparent 100%);
   --px: 0px;
   --py: 0px;
+  /* midnight: near-black with a hint of blue (opaque, the hero stays hidden) */
+  --lo-dark: #0b1033;
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: #050407;
+  background: var(--lo-dark);
   display: grid;
   place-items: center;
   cursor: none;
@@ -1017,8 +1022,27 @@ main:not(:has([data-home])) {
 .lo-stills {
   position: absolute;
   inset: 0;
-  /* the torch: stills only show inside the pointer's circle */
+  /* the torch: stills only show sharp inside the pointer's circle */
   mask-image: var(--torch);
+}
+/* outside the torch the stills are a blur seen through a see-through midnight layer */
+.lo-haze {
+  position: absolute;
+  inset: 0;
+  filter: blur(6px);
+}
+.lo-haze::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(11 16 51 / 0.82); /* --lo-dark at 82%: lower = more image */
+}
+.lo-haze img {
+  object-fit: cover;
+}
+.lo[data-lit="true"] .lo-haze {
+  opacity: 0;
+  transition: opacity 0.2s;
 }
 .lo-stills img {
   width: 100%;
@@ -1060,8 +1084,8 @@ main:not(:has([data-home])) {
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--yellow) 0 55%, #b99a0f 100%);
-  box-shadow: 0 0 40px 8px rgb(229 202 25 / 0.45), 0 0 120px 30px rgb(255 66 89 / 0.25);
+  background: radial-gradient(circle, #fff7b8 0 20%, #ffe53d 55%, var(--yellow) 100%);
+  box-shadow: 0 0 24px 6px rgb(255 236 90 / 0.8), 0 0 60px 16px rgb(255 220 40 / 0.55), 0 0 140px 40px rgb(255 66 89 / 0.3);
   display: grid;
   place-items: center;
   overflow: hidden; /* clips the eyelid to the round eye */
@@ -1071,7 +1095,7 @@ main:not(:has([data-home])) {
   content: "";
   position: absolute;
   inset: -1px;
-  background: #050407;
+  background: var(--lo-dark);
   transform-origin: top;
   animation: lo-lid 5s infinite;
 }
@@ -1137,7 +1161,7 @@ main:not(:has([data-home])) {
 }
 /* fade up to the site's dark purple (no light flash), hold on the waving owl, (lo-cut kills the lights), then the page comes up out of the dark */
 @keyframes lo-on {
-  0% { background: #050407; opacity: 1; }
+  0% { background: var(--lo-dark); opacity: 1; }
   20% { background: var(--bg); opacity: 1; }
   82% { background: var(--bg); opacity: 1; }
   100% { background: var(--bg); opacity: 0; }
@@ -1492,3 +1516,34 @@ body:has(.lo:not([data-lit="true"])) {
 @media (prefers-reduced-motion: reduce) { .spin-wheel { transition-duration: 0.2s; } .spin-bulb { animation: none; } }
 
 .spin-form textarea { resize: vertical; min-height: 120px; }
+
+/* ---------- smooth corners: one place for every button + card ---------- */
+:root {
+  --r-btn: 14px;
+  --r-card: 24px;
+}
+.btn,
+.dna-chip,
+.soc a,
+.bot-form input,
+.nav-links a,
+.nav-burger { border-radius: var(--r-btn); }
+.nav { border-radius: var(--r-card); }
+.tag,
+.spin-tag,
+.dna-dots button { border-radius: 999px; }
+.panel,
+.poster,
+.hrh-card-img,
+.spin-ticket,
+.bot-think,
+.hero2-think { border-radius: var(--r-card); }
+.bot-m { border-radius: 16px; }
+/* yellow headline highlights: em-based so the curve scales with the headline size; clone keeps both ends round when one wraps */
+.hero2-title em,
+.cta-h em,
+.spin-h em { border-radius: 0.25em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* ponytail: squircle where supported (Chromium 139+), plain round elsewhere */
+@supports (corner-shape: squircle) {
+  .btn, .dna-chip, .soc a, .nav, .nav-links a, .nav-burger, .panel, .poster, .hrh-card-img, .spin-ticket, .bot-think, .hero2-think, .hero2-title em, .cta-h em, .spin-h em, .bot-m, .bot-form input { corner-shape: squircle; }
+}
