@@ -83,6 +83,8 @@ html.lenis body {
   outline: 3px solid var(--yellow);
   outline-offset: 3px;
 }
+/* text fields: caret + own border show focus, no yellow ring */
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
 
 /* ---------- type ---------- */
 .display {
@@ -656,6 +658,8 @@ main:not(:has([data-home])) {
 }
 .pp-img {
   object-fit: cover;
+  /* ponytail: tuned to founder portrait (face sits right of center, upper third); per-member focus if more photos land */
+  object-position: 56% 28%;
 }
 .pp-init {
   position: relative;
@@ -1395,7 +1399,6 @@ body:has(.lo:not([data-lit="true"])) {
 @keyframes bot-b { 50% { opacity: 0.25; transform: translateY(-3px); } }
 .bot-form { display: flex; gap: 8px; padding: 10px; border-top: var(--edge) solid var(--fg); }
 .bot-form input { flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--fg); background: var(--bg); border: 2px solid var(--fg); padding: 8px 10px; }
-.bot-form input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 .bot-form .btn { font-size: 14px; padding: 8px 14px; box-shadow: none; }
 .bot-form .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .bot-win, .bot-dots i { animation: none; } }

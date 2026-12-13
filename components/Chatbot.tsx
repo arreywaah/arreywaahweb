@@ -5,7 +5,7 @@ import { Markdown } from "@/components/Markdown";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-const hello: Msg = { role: "assistant", content: "Arrey waah! I’m Owl. Ask me anything about Arrey Waah: services, work, the team, or how to reach us." };
+const hello: Msg = { role: "assistant", content: "Arrey waah! I’m Gubad. Ask me anything about Arrey Waah: services, work, the team, or how to reach us." };
 const ideas = ["What services do you offer?", "Show me your work", "Who is the founder?", "How do I get in touch?"];
 
 /** Floating owl chat, bottom right. Answers come from /api/chat, which is grounded in lib/data.ts. */
@@ -53,12 +53,12 @@ export function Chatbot() {
   return (
     <div className="bot">
       {open && (
-        <section className="bot-win panel" role="dialog" aria-label="Chat with Owl">
+        <section className="bot-win panel" role="dialog" aria-label="Chat with Gubad">
           <header className="bot-head">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/images/owl/${busy ? "thinking" : "neutral"}.svg`} alt="" width={40} height={34} draggable={false} />
             <div>
-              <p className="bot-t">Owl</p>
+              <p className="bot-t">Gubad</p>
               <p className="bot-s">Knows all about Arrey Waah</p>
             </div>
             <button type="button" className="bot-x" aria-label="Close chat" onClick={() => setOpen(false)}>
@@ -72,7 +72,7 @@ export function Chatbot() {
               </div>
             ))}
             {busy && (
-              <div className="bot-m" data-role="assistant" aria-label="Owl is typing">
+              <div className="bot-m" data-role="assistant" aria-label="Gubad is typing">
                 <span className="bot-dots"><i /><i /><i /></span>
               </div>
             )}
@@ -94,7 +94,7 @@ export function Chatbot() {
               send(text);
             }}
           >
-            <input ref={input} value={text} onChange={(e) => setText(e.target.value)} maxLength={300} placeholder="Ask Owl…" aria-label="Your question" />
+            <input ref={input} value={text} onChange={(e) => setText(e.target.value)} maxLength={300} placeholder="Ask Gubad…" aria-label="Your question" />
             <button className="btn" type="submit" disabled={busy || !text.trim()}>
               Send
             </button>
@@ -106,7 +106,7 @@ export function Chatbot() {
           Having a doubt?
         </p>
       )}
-      <button type="button" className="bot-fab" aria-label={open ? "Close chat" : "Chat with Owl"} aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button type="button" className="bot-fab" aria-label={open ? "Close chat" : "Chat with Gubad"} aria-expanded={open} onClick={() => setOpen(!open)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/owl/waving-hello.svg" alt="" width={60} height={50} draggable={false} />
       </button>

@@ -7,19 +7,17 @@ import { company, founder } from "@/lib/data";
 
 export const metadata: Metadata = { title: "About Us" };
 
-const [, origin, statement, invite] = company.about.split(/(?<=[.!])\s+/);
-
 export default function About() {
   return (
     <>
-      <PageHeader title="About us">{statement}</PageHeader>
+      <PageHeader title="About us">{company.about.positioning}</PageHeader>
 
       <section className="wrap" style={{ paddingBottom: "clamp(80px, 11vw, 160px)" }}>
         <ScrollTilt>
         <div className="ab-bento">
           <div className="panel panel-red ab-tile ab-a reveal">
-            <p className="ab-tag">What drives us</p>
-            <p className="ab-big">{company.intro[0]}</p>
+            <p className="ab-tag">Our mantra</p>
+            <p className="ab-big">{company.about.mantra}</p>
           </div>
           <div className="panel panel-ink ab-tile ab-photo ab-b reveal">
             <ProfilePhoto member={founder} sizes="(min-width: 900px) 40vw, 100vw" />
@@ -36,9 +34,8 @@ export default function About() {
             <blockquote className="ab-mid">“{company.quotes[1]}”</blockquote>
           </div>
           <div className="panel panel-ink ab-tile ab-e reveal">
-            <p className="ab-tag">Our story</p>
-            <p className="lead">{origin}</p>
-            <p className="lead">{invite}</p>
+            <p className="ab-tag">Our philosophy</p>
+            <p className="ab-big">{company.about.philosophy}</p>
           </div>
           <div className="panel panel-red ab-tile ab-f reveal">
             <h2 className="display d-md">Our location</h2>

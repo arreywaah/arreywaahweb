@@ -12,12 +12,16 @@ export const company = {
     "Immerse yourself in a realm where innovation knows no bounds, and every project becomes a transformative journey into the extraordinary.",
     "Here, we don’t just execute tasks; we sculpt dreams into dazzling realities, turning the mundane into pure magic.",
   ],
-  // About page quote tiles: replace with the client's quotes
+  // About page copy
+  about: {
+    mantra: "Arrey Waah: The New Age Mantra.",
+    positioning: "Human storytelling. Cinematic craft. AI-powered possibilities.",
+    philosophy: "We don’t use AI to make content faster; we use AI to imagine and create what was previously impossible.",
+  },
   quotes: [
-    "Quote one goes here.",
-    "Quote two goes here.",
+    "Idea First. Technology Second.",
+    "The tool may change. The storyteller must keep evolving.",
   ],
-  about: "Greetings from the avant-garde minds at Arrey Waah Entertainment! We emerged in an era where pixels collided with endless possibilities. Crafting digital experiences is not just a profession; it’s a rebellion against the ordinary. Join us as we rewrite the rules, one creative escapade at a time, for business buffs and the trendsetting cool cats alike.",
 } as const;
 
 export const nav = [
@@ -119,7 +123,7 @@ export const work = {
 /** photo: path under /public, e.g. "/team/prasad.jpg". Omit and a lettered placeholder shows instead. */
 export type Member = { name: string; role: string; photo?: string };
 
-export const founder: Member = { name: "Prasad Balan", role: "Founder / Business Head" };
+export const founder: Member = { name: "Prasad Balan", role: "Founder / Business Head", photo: "/team/prasad.webp" };
 
 /** "Arrey Waah" written out in other scripts (phonetic transliterations), cycled in the footer. */
 export const brandNames = [
