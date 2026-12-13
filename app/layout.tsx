@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     url: "./",
     images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Arrey Waah owl mascot: ad films, music videos, content" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/images/og.jpg"] },
 };
 
 const org = `${company.url}/#organization`;
