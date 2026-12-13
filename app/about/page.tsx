@@ -5,7 +5,10 @@ import { ScrollTilt } from "@/components/ui/container-scroll-animation";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { company, founder } from "@/lib/data";
 
-export const metadata: Metadata = { title: "About Us" };
+export const metadata: Metadata = {
+  title: "About Us",
+  description: "Arrey Waah Entertainment: human storytelling, cinematic craft and AI-powered possibilities. Meet founder Prasad Balan and the idea behind the studio.",
+};
 
 export default function About() {
   return (

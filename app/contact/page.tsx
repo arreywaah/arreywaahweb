@@ -4,7 +4,10 @@ import { ScrollTilt } from "@/components/ui/container-scroll-animation";
 import { PageHeader } from "@/components/PageHeader";
 import { SocialLinks } from "@/components/SocialLinks";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Tell Arrey Waah Entertainment about your ad film, brand video, campaign or social content project. Brief us online or on WhatsApp.",
+};
 
 export default function Contact() {
   return (

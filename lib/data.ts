@@ -1,9 +1,14 @@
 /** Single source of site content. Copy is taken from arreywaah.com; em dashes replaced with commas/colons. */
 
+/** Only real production deploys get indexed. Vercel previews and local builds stay noindex. */
+export const indexable = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : process.env.NODE_ENV === "production";
+
 export const company = {
   name: "Arrey Waah Entertainment",
   short: "Arrey Waah",
   url: "https://arreywaah.com",
+  description:
+    "Arrey Waah Entertainment is a Mumbai creative production studio making ad films, corporate films, music videos, social content and AI-powered video for brands.",
   whatsapp: "919819297333", // country code + number, no + or spaces (wa.me format)
   // Coordinates from the map embedded on arreywaah.com/about-us
   mapUrl: "https://www.google.com/maps?q=19.0106361,72.8364003",

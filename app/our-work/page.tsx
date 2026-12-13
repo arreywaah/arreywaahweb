@@ -5,7 +5,10 @@ import { work } from "@/lib/data";
 import { ytId } from "@/lib/youtube";
 import { YouTube } from "@/components/YouTube";
 
-export const metadata: Metadata = { title: "Our Work" };
+export const metadata: Metadata = {
+  title: "Our Work",
+  description: "Music videos, brand films, trailers, documentaries, event films and digital ads by Arrey Waah for Zee, Shemaroo, B4U, FRND App, BigRock and more.",
+};
 
 // tones cycle across posters
 const tones = ["red", "yellow", "ink", "yellow", "ink", "red", "yellow"] as const;

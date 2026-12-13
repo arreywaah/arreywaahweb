@@ -4,7 +4,7 @@ import * as React from "react"
 import { YouTube } from "@/components/YouTube"
 
 /**
- * HelixRibbonHero - a portfolio hero on a flat colour field. The name lands
+ * HelixRibbonHero - the home page hero on a flat colour field. The name lands
  * letter by letter beside a small portrait; scrolling pulls the two lines of
  * the name apart while a ribbon of project screenshots, bent around a helix,
  * rises through the screen and spins past. When it has gone, the first six
@@ -31,22 +31,17 @@ export interface HelixRibbonHeroProps {
   /** Screen heights of scroll the story takes. */
   screens?: number
   /** First line of the headline. */
-  greeting?: string
+  greeting: string
   /** Second line, set under the first. */
-  name?: string
+  name: string
   /** Empty string: no portrait, the headline is set on its own. */
   portrait?: string
   portraitAlt?: string
   /** All ride the ribbon (repeated to at least 14 cards); the first six fill the closing grid. */
-  projects?: HelixProject[]
-  brand?: string
-  links?: { label: string; href: string }[]
-  cta?: { label: string; href: string }
-  /** false: the built-in top bar is replaced by an empty spacer of the same height (for sites with their own nav). */
-  showNav?: boolean
+  projects: HelixProject[]
   /** Small label beside the headline. */
-  count?: string
-  bio?: string
+  count: string
+  bio: string
   scrollHint?: string
   /** Field colour. */
   background?: string
@@ -57,30 +52,6 @@ export interface HelixRibbonHeroProps {
   fontHref?: string | null
   className?: string
 }
-
-const IMG = "https://kedhar-components.pages.dev/helix-ribbon-hero/"
-
-const DEFAULT_PROJECTS: HelixProject[] = [
-  { src: IMG + "client-01.webp", title: "Client 01" },
-  { src: IMG + "client-02.webp", title: "Client 02" },
-  { src: IMG + "client-03.webp", title: "Client 03" },
-  { src: IMG + "client-04.webp", title: "Client 04" },
-  { src: IMG + "client-05.webp", title: "Client 05" },
-  { src: IMG + "client-06.webp", title: "Client 06" },
-  { src: IMG + "client-07.webp", title: "Client 07" },
-  { src: IMG + "client-08.webp", title: "Client 08" },
-  { src: IMG + "client-09.webp", title: "Index" },
-  { src: IMG + "client-10.webp", title: "Journal" },
-  { src: IMG + "client-11.webp", title: "Studio" },
-  { src: IMG + "client-12.webp", title: "Archive" },
-]
-
-const DEFAULT_LINKS = [
-  { label: "Home", href: "#" },
-  { label: "Services", href: "#" },
-  { label: "About", href: "#" },
-  { label: "Contact", href: "mailto:kedhareswer.12110626@gmail.com" },
-]
 
 // #region motion
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
@@ -160,10 +131,6 @@ const CSS = [
   ".hrh-port img{width:100%;height:100%;object-fit:cover}",
   ".hrh-root[data-ready=true] .hrh-fade{animation:hrh-fade .7s ease-out .55s both}",
   ".hrh-nav{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:var(--hrh-g);padding-top:calc(var(--hrh-g) * .7);padding-bottom:calc(var(--hrh-g) * .7);background:var(--hrh-bg);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1}",
-  ".hrh-nav a{color:inherit;text-decoration:none}",
-  ".hrh-nav a:hover{opacity:.7}",
-  ".hrh-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:.7em;white-space:nowrap}",
-  ".hrh-links span{opacity:.75}",
   ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:var(--hrh-g)}",
   ".hrh-bio{margin:0;max-width:24em;font-size:clamp(14px,1.3vw,19px);font-weight:600;line-height:1.22;letter-spacing:-0.01em}",
   ".hrh-hint{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
@@ -177,7 +144,6 @@ const CSS = [
   "@keyframes hrh-rise{from{transform:translateY(60%);filter:blur(12px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}",
   "@keyframes hrh-port{from{clip-path:inset(0 0 100% 0);filter:blur(8px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}",
   "@keyframes hrh-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
-  "@media (max-width:719px){.hrh-links{display:none}}",
   "@media (prefers-reduced-motion:reduce){.hrh-root[data-ready=true] .hrh-ch,.hrh-root[data-ready=true] .hrh-port,.hrh-root[data-ready=true] .hrh-fade{animation:none}}",
 ].join("\n")
 
@@ -190,17 +156,13 @@ function prefersReduced() {
 export default function HelixRibbonHero({
   height = "100svh",
   screens = 5,
-  greeting = "Hey, I'm",
-  name = "Kedhar’",
-  portrait = IMG + "portrait.webp",
-  portraitAlt = "Portrait of Kedhareswer",
-  projects = DEFAULT_PROJECTS,
-  brand = "Kedhareswer",
-  links = DEFAULT_LINKS,
-  cta = { label: "Book a call", href: "mailto:kedhareswer.12110626@gmail.com" },
-  showNav = true,
-  count = "( 12 projects )",
-  bio = "Kedhareswer is a designer and front-end developer making interfaces, identities and motion for Client 1, Client 2 and Client 3.",
+  greeting,
+  name,
+  portrait = "",
+  portraitAlt = "",
+  projects,
+  count,
+  bio,
   scrollHint = "Scroll down",
   background = "#f2140c",
   foreground = "#f7f3ee",
@@ -645,22 +607,8 @@ export default function HelixRibbonHero({
           <span className="hrh-hint hrh-fade">{scrollHint}</span>
         </div>
 
-        {showNav ? (
-          <nav className="hrh-nav hrh-fade" aria-label="Main">
-            <a href="#">{brand}</a>
-            <div className="hrh-links">
-              {links.map((l, i) => (
-                <React.Fragment key={l.label}>
-                  {i > 0 && <span aria-hidden="true">/</span>}
-                  <a href={l.href}>{l.label}</a>
-                </React.Fragment>
-              ))}
-            </div>
-            <a href={cta.href}>{cta.label}</a>
-          </nav>
-        ) : (
-          <div className="hrh-nav" aria-hidden="true" style={{ height: "var(--nav-h, 68px)", padding: 0 }} />
-        )}
+        {/* spacer under the site's own fixed nav */}
+        <div className="hrh-nav" aria-hidden="true" style={{ height: "var(--nav-h, 68px)", padding: 0 }} />
       </div>
     </section>
   )

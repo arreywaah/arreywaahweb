@@ -3,7 +3,10 @@ import { CTA } from "@/components/CTA";
 import { PageHeader } from "@/components/PageHeader";
 import { ServiceList } from "@/components/ServiceList";
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata: Metadata = {
+  title: "Services",
+  description: "Ad films, corporate films, TV commercials, viral videos, photography, animation, campaigns, social media and AI-powered content from Arrey Waah Entertainment.",
+};
 
 export default function Services() {
   return (

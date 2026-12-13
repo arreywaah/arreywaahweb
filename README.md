@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Arrey Waah Entertainment
 
-## Getting Started
+**Human storytelling. Cinematic craft. AI-powered possibilities.**
 
-First, run the development server:
+Arrey Waah Entertainment is a Mumbai creative production studio making ad films, corporate films, music videos, social content and AI-powered video for brands.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+> We don’t use AI to make content faster; we use AI to imagine and create what was previously impossible.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Services
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **360° Brand Solutions**: commercials, corporate films, TV commercials
+- **Creative Content Bonanza**: audio, viral videos, photography, animation
+- **Campaigns That Rock**: strategic campaigns
+- **Mobile Magic**: mobile solutions, B2B content
+- **Digital Wizardry**: social media
+- **AI Native Services**: AI video, imagery, voiceovers and workflows
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Clients include
 
-## Learn More
+Zee, Shemaroo, B4U, FRND App, BigRock, Garnet Interiors & G Art, Little Angels School.
 
-To learn more about Next.js, take a look at the following resources:
+## Founder
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Prasad Balan, Founder / Business Head
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Find us
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Website: https://arreywaah.com
+- Instagram: https://instagram.com/arreywaah.com__
+- YouTube: https://youtube.com/@arreywaah
+- Facebook: https://www.facebook.com/profile.php?id=100087357945708
+- LinkedIn: https://www.linkedin.com/in/arrey-waah-b74050297/

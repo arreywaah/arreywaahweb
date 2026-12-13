@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { SpinWheel } from "@/components/SpinWheel";
 
-export const metadata: Metadata = { title: "What Arrey Waah means" };
+export const metadata: Metadata = {
+  title: "What Arrey Waah means",
+  description: "That little gasp when something just works. Share your Arrey Waah moment and spin the wheel for a discount on your next project.",
+};
 
 export default function ArreyWaah() {
   return (

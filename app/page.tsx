@@ -23,10 +23,8 @@ export default function Home() {
         {/* "We are Arrey Waah" starts only once the Banani scroll above has finished */}
         <LazyMount minHeight="calc(100svh * 6)" background="#e50914">
           <HelixRibbonHero
-            showNav={false}
             greeting="We are"
             name="Arrey Waah"
-            portrait=""
             projects={projects}
             count={`( ${work.items.length} projects )`}
             bio={company.intro[0]}
