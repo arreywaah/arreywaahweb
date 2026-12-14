@@ -140,3 +140,9 @@ export function playSfx(src: string, volume = 0.4, forMs?: number) {
     }, forMs),
   );
 }
+
+/** Stop a clip started by playSfx right away. */
+export function stopSfx(src: string) {
+  clearTimeout(sfxStop.get(src));
+  sfx.get(src)?.pause();
+}

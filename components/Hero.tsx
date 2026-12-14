@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useContext, useEffect, useRef, useState } from "react"
 import { LightsOn } from "@/components/LightsOut"
-import { playSfx } from "@/lib/sound"
+import { playSfx, stopSfx } from "@/lib/sound"
 
 // Click targets over parts of hero.svg, in % of its viewBox (-90 -65 1580 1200),
 // each with a thought cloud that shows while its sound plays for `ms`.
@@ -33,6 +33,14 @@ export function Hero() {
   const lit = useContext(LightsOn)
   const [say, setSay] = useState<Hotspot | null>(null)
   const hide = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const section = useRef<HTMLElement>(null)
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.5 })
+    io.observe(section.current!)
+    return () => io.disconnect()
+  }, [])
 
   const play = (h: Hotspot) => {
     playSfx(h.sound, 0.4, h.ms)
@@ -41,9 +49,9 @@ export function Hero() {
     hide.current = setTimeout(() => setSay(null), h.ms)
   }
 
-  // once the lights are on: camera rolls, then the phone buzzes, on repeat while the hero is mounted
+  // once the lights are on: camera rolls, then the phone buzzes, on repeat while the hero is in view
   useEffect(() => {
-    if (!lit) return
+    if (!lit || !inView) return
     let t: ReturnType<typeof setTimeout>
     const step = (i: number) => {
       const h = hotspots[i]
@@ -54,11 +62,13 @@ export function Hero() {
     return () => {
       clearTimeout(t)
       clearTimeout(hide.current)
+      hotspots.forEach((h) => stopSfx(h.sound))
+      setSay(null)
     }
-  }, [lit])
+  }, [lit, inView])
 
   return (
-    <section className="hero2">
+    <section ref={section} className="hero2">
       <div>
         <h1 className="display hero2-title">
           Ads, films and campaigns that make people say <em>Arrey Waah.</em>
