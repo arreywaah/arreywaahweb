@@ -23,6 +23,8 @@ export type HelixProject = {
   title: string
   /** YouTube id: the closing-grid tile becomes a click-to-play player. */
   video?: string
+  /** No video: the closing-grid tile links here instead. */
+  href?: string
 }
 
 export interface HelixRibbonHeroProps {
@@ -587,6 +589,11 @@ export default function HelixRibbonHero({
               <div className="hrh-card-img">
                 {pr.video ? (
                   <YouTube id={pr.video} title={pr.title} />
+                ) : pr.href ? (
+                  <a href={pr.href} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${pr.title} (opens in new tab)`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={pr.src} alt="" width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
+                  </a>
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={pr.src} alt={pr.title} width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />

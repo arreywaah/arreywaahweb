@@ -7,11 +7,12 @@ import { Hero } from "@/components/Hero"
 import { company, work } from "@/lib/data"
 import { ytId } from "@/lib/youtube"
 
-// Real YouTube thumbnails; first 10 videos fill the ribbon (RIBBON_CARDS)
+// YouTube thumbnails (or a local poster); first 10 fill the ribbon (RIBBON_CARDS)
 const projects = work.items
   .flatMap((w) => {
     const id = ytId(w.url)
-    return id ? [{ src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, title: w.title, video: w.embed === false ? undefined : id }] : []
+    if (id) return [{ src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, title: w.title, video: w.embed === false ? undefined : id }]
+    return w.poster ? [{ src: w.poster, title: w.title, href: w.url }] : []
   })
   .slice(0, 10)
 
