@@ -10,8 +10,8 @@ export const company = {
   description:
     "Arrey Waah Entertainment is a Mumbai creative production studio making ad films, corporate films, music videos, social content and AI-powered video for brands.",
   whatsapp: "919819297333", // country code + number, no + or spaces (wa.me format)
-  // Coordinates from the map embedded on arreywaah.com/about-us
-  mapUrl: "https://www.google.com/maps?q=19.0106361,72.8364003",
+  // Google Maps share link from the client
+  mapUrl: "https://maps.app.goo.gl/uDDVmVRRRBF138HXA",
   intro: [
     "Step into the pulsating core of creativity at Arrey Waah Entertainment!",
     "Immerse yourself in a realm where innovation knows no bounds, and every project becomes a transformative journey into the extraordinary.",
