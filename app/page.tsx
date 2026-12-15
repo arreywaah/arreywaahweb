@@ -1,5 +1,5 @@
 import Link from "next/link"
-import HelixRibbonHero from "@/components/ui/helix-ribbon-hero"
+import HelixRibbonHero, { type HelixProject } from "@/components/ui/helix-ribbon-hero"
 import { CTA } from "@/components/CTA"
 import { LazyMount } from "@/components/LazyMount"
 import { LightsOut } from "@/components/LightsOut"
@@ -9,7 +9,7 @@ import { ytId } from "@/lib/youtube"
 
 // YouTube thumbnails (or a local poster); first 10 fill the ribbon (RIBBON_CARDS)
 const projects = work.items
-  .flatMap((w) => {
+  .flatMap((w): HelixProject[] => {
     const id = ytId(w.url)
     if (id) return [{ src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, title: w.title, video: w.embed === false ? undefined : id }]
     return w.poster ? [{ src: w.poster, title: w.title, href: w.url }] : []
