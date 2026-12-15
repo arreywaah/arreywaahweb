@@ -2,7 +2,7 @@
 
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 /**
@@ -16,6 +16,7 @@ const shown = new WeakSet<Element>();
 
 export function SmoothScroll() {
   const path = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -24,14 +25,21 @@ export function SmoothScroll() {
     const tick = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+    lenisRef.current = lenis;
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
   // runs on every route change so the new page's .reveal blocks are picked up
   useEffect(() => {
+    // new page starts at the top: Lenis holds its own scroll target and would otherwise undo Next's reset
+    if (!location.hash) {
+      lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+      scrollTo(0, 0);
+    }
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // this can run before the page below the layout has hydrated, so it must not touch attributes React
     // owns (a class change there is a hydration mismatch): the entrance is a Web Animation instead
