@@ -96,6 +96,7 @@ export const work = {
     "Our work speaks volumes: imagination meets execution. We don’t just create content; we craft experiences that leave you saying, ‘Arrey Waah!’",
   items: ([
     { title: "What is Arrey Waah?", kind: "About us", client: "Arrey Waah", url: "https://youtu.be/qPuxHe6XLR4" },
+    { title: "Arrey Waah Reel", kind: "Reel", client: "Arrey Waah", url: "https://www.instagram.com/reel/Dd9FWt6NQfs/" },
     { title: "Gan Gan Ganu (Marathi Film Ganu)", kind: "Music video", client: "Zee", url: "https://youtu.be/zX3jHhGmXSU" },
     { title: "Ganesha, The Vighnaharta", kind: "Music video", client: "Shemaroo", url: "https://youtu.be/K0yawfjt5z4" },
     { title: "Film Trailer: A Winter Tale at Shimla", kind: "Trailer", client: "Arrey Waah", url: "https://youtu.be/p-BQ-ZZlnxw" },
