@@ -4,7 +4,7 @@ import { company, founder, nav, services, socials, work } from "@/lib/data";
 const blocks: { keys: string[]; text: string; brief?: string }[] = [
   {
     keys: ["about", "who are you", "company", "arrey", "waah", "story", "studio", "agency", "what do you do"],
-    text: `${company.name} is a creative studio. ${company.intro.join(" ")} ${company.about}`,
+    text: `${company.name} is a creative studio. ${company.intro.join(" ")} ${company.about.note.join(" ")} ${company.about.mantra}`,
     brief: `**${company.name}** is a creative studio. ${company.intro[0]} ${company.intro[1]}`,
   },
   {
@@ -18,7 +18,7 @@ const blocks: { keys: string[]; text: string; brief?: string }[] = [
   },
   {
     keys: ["work", "portfolio", "project", "client", "example", "trailer", "music", "garnet", "shemaroo", "ganu"],
-    text: `${work.intro} Projects:\n${work.items.map((w) => `- ${w.title} (${w.kind})`).join("\n")}\nMore on Instagram: ${work.profiles.arreywaah.url} and ${work.profiles.garnet.url}.`,
+    text: `${work.intro} Projects:\n${work.items.map((w) => `- ${w.title} (${w.kind})`).join("\n")}\nMore on Instagram: ${work.profiles.arreywaah.url}.`,
     brief: `A few of our projects:\n${work.items.slice(0, 4).map((w) => `- **${w.title}** (${w.kind})`).join("\n")}\n\nSee all of it on /our-work.`,
   },
   {

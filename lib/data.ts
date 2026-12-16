@@ -17,16 +17,16 @@ export const company = {
     "Immerse yourself in a realm where innovation knows no bounds, and every project becomes a transformative journey into the extraordinary.",
     "Here, we don’t just execute tasks; we sculpt dreams into dazzling realities, turning the mundane into pure magic.",
   ],
-  // About page copy
+  // About page copy: founder's note
   about: {
-    mantra: "Arrey Waah: The New Age Mantra.",
-    positioning: "Human storytelling. Cinematic craft. AI-powered possibilities.",
-    philosophy: "We don’t use AI to make content faster; we use AI to imagine and create what was previously impossible.",
+    mantra: "ARREY WAAH! The New Age Mantra.",
+    note: [
+      "I believe wonders are hidden in the smallest of things. Sometimes, all it takes is to pause, observe, notice the details and look at the ordinary a little differently.",
+      "At Arrey Waah!, we believe in giving importance to every little thought, every talent and every possibility. We love creating, experimenting and discovering extraordinary things in the simplest of ideas.",
+      "Because creativity isn’t always about making something big. It’s about seeing the magic in the little things and turning it into something that makes you stop, smile and exclaim: ARREY WAAH!",
+      "For us, that’s not just a reaction. It’s a way of thinking. A way of creating. A way of life.",
+    ],
   },
-  quotes: [
-    "Idea First. Technology Second.",
-    "The tool may change. The storyteller must keep evolving.",
-  ],
 } as const;
 
 export const nav = [
@@ -102,6 +102,8 @@ export const work = {
     { title: "Ganesha, The Vighnaharta", kind: "Music video", client: "Shemaroo", url: "https://youtu.be/K0yawfjt5z4" },
     { title: "Film Trailer: A Winter Tale at Shimla", kind: "Trailer", client: "Arrey Waah", url: "https://youtu.be/p-BQ-ZZlnxw" },
     { title: "B4U Aflam Generic", kind: "Channel promo", client: "B4U", url: "https://youtu.be/PaYTEpphAMQ" },
+    { title: "Creed Promo", kind: "Promo", client: "Arrey Waah", url: "https://youtu.be/Yxr0j4THZpI" },
+    { title: "Hollywood Promos & Trailers", kind: "Trailer", client: "Arrey Waah", url: "https://youtu.be/yg0qg77Ocgk" },
     { title: "Little Angels School, Mumbai", kind: "Documentary", client: "Little Angels School", url: "https://youtu.be/BUH32ZqVFhE", embed: false },
     { title: "Best Cinematography, Kala Ghoda Arts Festival", kind: "Music video", client: "Arrey Waah", url: "https://youtu.be/dEIyADpuOto", embed: false },
     { title: "Soul in Our Sculptures", kind: "Art film", client: "Arrey Waah", url: "https://youtu.be/ACh9Ctx4dB8" },
@@ -114,15 +116,14 @@ export const work = {
     { title: "FRND App: Acche Dost", kind: "Short", client: "FRND App", url: "https://youtube.com/shorts/PlCS6z7KbAY" },
     { title: "FRND App: Download", kind: "Short", client: "FRND App", url: "https://youtube.com/shorts/jsqziHncZnM" },
     { title: "Celebrating Women of Garnet", kind: "Event film", client: "Garnet Interiors & G Art", url: "https://youtu.be/caZ_OcK41R8" },
-    { title: "Garnet Diwali Party", kind: "Event film", client: "Garnet Interiors & G Art", url: "https://youtu.be/9jEjDMskCCI" },
     { title: "Event Highlights", kind: "Event film", client: "Arrey Waah", url: "https://www.instagram.com/tv/CYELCRzrhVn/" },
+    { title: "Garnet Diwali Party", kind: "Event film", client: "Garnet Interiors & G Art", url: "https://youtu.be/9jEjDMskCCI" },
     { title: "Garnet: Beyond Physical", kind: "Logo animation", client: "Garnet Interiors & G Art", url: "https://youtu.be/JdZgVD0SWeA" },
     { title: "BDR: Behind the Scenes", kind: "Pharma", client: "BDR", url: "https://youtu.be/0eypt-e1SR0" },
     { title: "BigRock Customer Spotlight", kind: "Feature", client: "BigRock", url: "https://youtube.com/watch?v=T_FJJr5cjBw" },
   ] as WorkItem[]),
   profiles: {
     arreywaah: { label: "Watch on Arrey Waah’s Instagram", url: "https://instagram.com/arreywaah.com__" },
-    garnet: { label: "Watch on Garnet Interiors & G Art", url: "https://instagram.com/garnetinteriors_gart" },
     partner: { label: "Our partner: Born South Media", url: "https://www.bornsouthmedia.in/" },
   },
 } as const;
@@ -130,7 +131,7 @@ export const work = {
 /** photo: path under /public, e.g. "/team/prasad.jpg". Omit and a lettered placeholder shows instead. */
 export type Member = { name: string; role: string; photo?: string };
 
-export const founder: Member = { name: "Prasad Balan", role: "Founder / Business Head", photo: "/team/prasad.webp" };
+export const founder: Member = { name: "Prasad Balan Thekil", role: "Founder & Creative Director", photo: "/team/prasad.webp" };
 
 /** "Arrey Waah" written out in other scripts (phonetic transliterations), cycled in the footer. */
 export const brandNames = [

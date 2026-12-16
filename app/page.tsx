@@ -27,7 +27,7 @@ export default function Home() {
             greeting="We are"
             name="Arrey Waah"
             projects={projects}
-            count={`( ${work.items.length} projects )`}
+            count="Waah Waah… arrey waah waah waah!"
             bio={company.intro[0]}
             background="#e50914"
             foreground="#f1e6c8"

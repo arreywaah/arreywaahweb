@@ -7,20 +7,20 @@ import { company, founder } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Arrey Waah Entertainment: human storytelling, cinematic craft and AI-powered possibilities. Meet founder Prasad Balan and the idea behind the studio.",
+  description: "Arrey Waah Entertainment: human storytelling, cinematic craft and AI-powered possibilities. A note from founder Prasad Balan Thekil on seeing the magic in little things.",
 };
 
 export default function About() {
   return (
     <>
-      <PageHeader title="About us">{company.about.positioning}</PageHeader>
+      <PageHeader title="About us">{company.about.mantra}</PageHeader>
 
       <section className="wrap" style={{ paddingBottom: "clamp(80px, 11vw, 160px)" }}>
         <ScrollTilt>
         <div className="ab-bento">
           <div className="panel panel-red ab-tile ab-a reveal">
-            <p className="ab-tag">Our mantra</p>
-            <p className="ab-big">{company.about.mantra}</p>
+            <p className="ab-tag">Founder’s note</p>
+            <p className="ab-big">{company.about.note[0]}</p>
           </div>
           <div className="panel panel-ink ab-tile ab-photo ab-b reveal">
             <ProfilePhoto member={founder} sizes="(min-width: 900px) 40vw, 100vw" />
@@ -31,14 +31,14 @@ export default function About() {
             </div>
           </div>
           <div className="panel panel-ink ab-tile ab-c reveal">
-            <blockquote className="ab-mid">“{company.quotes[0]}”</blockquote>
+            <p className="ab-mid">{company.about.note[1]}</p>
           </div>
           <div className="panel panel-yellow ab-tile ab-d reveal">
-            <blockquote className="ab-mid">“{company.quotes[1]}”</blockquote>
+            <p className="ab-mid">{company.about.note[2]}</p>
           </div>
           <div className="panel panel-ink ab-tile ab-e reveal">
-            <p className="ab-tag">Our philosophy</p>
-            <p className="ab-big">{company.about.philosophy}</p>
+            <p className="ab-big">{company.about.note[3]}</p>
+            <p className="ab-tag">{founder.name}, {founder.role}</p>
           </div>
           <div className="panel panel-red ab-tile ab-f reveal">
             <h2 className="display d-md">Our location</h2>
