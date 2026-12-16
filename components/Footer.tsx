@@ -58,7 +58,7 @@ export function Footer() {
         </div>
 
         <div className="foot-base">
-          <p className="muted">© {company.name}. All rights reserved.</p>
+          <p className="muted">© ArreyWaah.com. All rights reserved.</p>
           <p className="muted">Made by Anahat Entertainment, Pune</p>
         </div>
       </div>
