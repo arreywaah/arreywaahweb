@@ -42,6 +42,21 @@ export function Hero() {
     return () => io.disconnect()
   }, [])
 
+  // silent while the tab is hidden, the window minimized or another window has focus
+  const [awake, setAwake] = useState(false)
+  useEffect(() => {
+    const sync = () => setAwake(!document.hidden && document.hasFocus())
+    sync()
+    document.addEventListener("visibilitychange", sync)
+    window.addEventListener("focus", sync)
+    window.addEventListener("blur", sync)
+    return () => {
+      document.removeEventListener("visibilitychange", sync)
+      window.removeEventListener("focus", sync)
+      window.removeEventListener("blur", sync)
+    }
+  }, [])
+
   const play = (h: Hotspot) => {
     playSfx(h.sound, 0.4, h.ms)
     setSay(h)
@@ -51,7 +66,7 @@ export function Hero() {
 
   // once the lights are on: camera rolls, then the phone buzzes, on repeat while the hero is in view
   useEffect(() => {
-    if (!lit || !inView) return
+    if (!lit || !inView || !awake) return
     let t: ReturnType<typeof setTimeout>
     const step = (i: number) => {
       const h = hotspots[i]
@@ -65,7 +80,7 @@ export function Hero() {
       hotspots.forEach((h) => stopSfx(h.sound))
       setSay(null)
     }
-  }, [lit, inView])
+  }, [lit, inView, awake])
 
   return (
     <section ref={section} className="hero2">
